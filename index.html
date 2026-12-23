@@ -127,7 +127,7 @@
     </header>
 
     <!-- Summary Stats & Progress Bar -->
-    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-4">
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-card">
         <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total</p>
         <p id="statTotal" class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</p>
@@ -144,7 +144,7 @@
         </p>
         <p id="statInProgress" class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">0</p>
       </div>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-card col-span-2 sm:col-span-1">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-card">
         <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Done
         </p>
@@ -179,6 +179,7 @@
           <!-- Category Filter -->
           <select id="categoryFilter" aria-label="Filter by category"
             class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+            <option value="All">All Categories</option>
           </select>
 
           <!-- Sort Dropdown -->
@@ -244,7 +245,7 @@
     </main>
 
     <!-- Kanban Board View -->
-    <main id="kanbanViewContainer" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></main>
+    <main id="kanbanViewContainer" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4"></main>
 
   </div>
 
@@ -264,63 +265,46 @@
         <input id="docIdInput" type="hidden" />
 
         <div>
-  <label for="docNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-    Document Name <span class="text-rose-500">*</span>
-  </label>
-  <input
-    type="text"
-    id="docNameInput"
-    required
-    placeholder="Enter document name"
-    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-  />
-</div>
+          <label for="docNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            Document Name <span class="text-rose-500">*</span>
+          </label>
+          <input id="docNameInput" type="text" required placeholder="Enter document name"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-  <div>
-    <label for="docCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-      Category
-    </label>
-    <input
-      type="text"
-      id="docCategoryInput"
-      placeholder="Category (optional)"
-      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-    />
-  </div>
-
-  <div>
-    <label for="docStatusInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-      Status
-    </label>
-    <select
-      id="docStatusInput"
-      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-    >
-      <option value="To Do">To Do</option>
-      <option value="In Progress">In Progress</option>
-      <option value="Done">Done</option>
-    </select>
-  </div>
-</div>
- 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="docDueDateInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Due Date</label>
-            <input id="docDueDateInput" type="date"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            <label for="docCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Category</label>
+            <input id="docCategoryInput" type="text" placeholder="Category (optional)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
           </div>
+          <div>
+            <label for="docStatusInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Status</label>
+            <select id="docStatusInput"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="docDueDateInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Due Date</label>
+          <input id="docDueDateInput" type="date"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
         </div>
 
         <div>
           <label for="docLinkInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Link / Location</label>
           <input id="docLinkInput" type="text" placeholder="https://drive.google.com/... or Folder Name"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
         </div>
 
         <div>
           <label for="docNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Notes</label>
-          <textarea id="docNotesInput" rows="3" placeholder="Missing signatures, reminders, revision details..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"></textarea>
+          <textarea id="docNotesInput" rows="3" placeholder="Reminders, revision details..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -345,8 +329,6 @@
     const STORAGE_KEY = 'doctrack_documents_v1';
     const THEME_KEY = 'doctrack_theme_v1';
     const STATUS_ORDER = ['To Do', 'In Progress', 'Done'];
-
-    const SAMPLE_DOCS = [];
 
     const STATUS_BADGE_CLASSES = {
       'To Do': 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
@@ -389,7 +371,7 @@
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
     }
 
-        // Load & Save Documents
+    // Load & Save Documents
     function loadDocuments() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -454,21 +436,40 @@
       }, canUndo ? 5000 : 2800);
     }
 
+    // Rebuild Category Filter options from current documents
+    function renderCategoryFilter() {
+      const select = el('categoryFilter');
+      const categories = Array.from(
+        new Set(
+          documents
+            .map((d) => (d.category || '').trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      if (currentCategoryFilter !== 'All' && !categories.includes(currentCategoryFilter)) {
+        currentCategoryFilter = 'All';
+      }
+
+      select.innerHTML = '<option value="All">All Categories</option>' +
+        categories.map((cat) => `<option value="${escapeHtml(cat)}" ${cat === currentCategoryFilter ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('');
+    }
+
     // Compute filtered & sorted list
     function getFilteredDocs() {
       const q = currentSearch.trim().toLowerCase();
       return documents
         .filter((doc) => {
           if (currentStatusFilter !== 'All' && doc.status !== currentStatusFilter) return false;
-          if (currentCategoryFilter !== 'All' && doc.category !== currentCategoryFilter) return false;
+          if (currentCategoryFilter !== 'All' && (doc.category || '').trim() !== currentCategoryFilter) return false;
           if (q) {
-            const haystack = `${doc.name} ${doc.owner} ${doc.category} ${doc.notes} ${doc.link}`.toLowerCase();
+            const haystack = `${doc.name || ''} ${doc.category || ''} ${doc.notes || ''} ${doc.link || ''}`.toLowerCase();
             if (!haystack.includes(q)) return false;
           }
           return true;
         })
         .sort((a, b) => {
-          if (currentSort === 'name') return a.name.localeCompare(b.name);
+          if (currentSort === 'name') return (a.name || '').localeCompare(b.name || '');
           if (currentSort === 'status') return STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status);
           if (currentSort === 'dueDate') {
             if (!a.dueDate && !b.dueDate) return 0;
@@ -560,7 +561,9 @@
               ${doc.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(doc.notes)}</p>` : ''}
             </td>
             <td class="px-4 py-3.5 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(doc.category)}</span>
+              ${doc.category
+                ? `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(doc.category)}</span>`
+                : '<span class="text-slate-400">—</span>'}
             </td>
             <td class="px-4 py-3.5 whitespace-nowrap">
               <select data-id="${escapeHtml(doc.id)}" aria-label="Change status"
@@ -568,7 +571,6 @@
                 ${statusOptions}
               </select>
             </td>
-            <td class="px-4 py-3.5 whitespace-nowrap text-slate-600 dark:text-slate-300">${escapeHtml(doc.owner || '—')}</td>
             <td class="px-4 py-3.5 whitespace-nowrap text-slate-600 dark:text-slate-300">${formatDate(doc.dueDate)}</td>
             <td class="px-4 py-3.5 whitespace-nowrap">${locationHtml}</td>
             <td class="px-5 py-3.5 whitespace-nowrap text-right">
@@ -602,18 +604,19 @@
           const statusOptions = STATUS_ORDER.map((s) =>
             `<option value="${s}" ${s === doc.status ? 'selected' : ''}>${s}</option>`
           ).join('');
-          const badgeClass = STATUS_BADGE_CLASSES[doc.status];
+          const badgeClass = STATUS_BADGE_CLASSES[doc.status] || STATUS_BADGE_CLASSES['To Do'];
 
           return `
             <article draggable="true" data-id="${escapeHtml(doc.id)}"
               class="kanban-card cursor-grab active:cursor-grabbing bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-card hover:shadow-md transition space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <h3 class="font-semibold text-sm text-slate-900 dark:text-white leading-snug ${doc.status === 'Done' ? 'line-through opacity-60' : ''}">${escapeHtml(doc.name)}</h3>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(doc.category)}</span>
+                ${doc.category
+                  ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(doc.category)}</span>`
+                  : ''}
               </div>
               ${doc.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(doc.notes)}</p>` : ''}
-              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1">
-                <span class="truncate max-w-[130px]">${escapeHtml(doc.owner || 'Unassigned')}</span>
+              <div class="flex items-center justify-end text-[11px] text-slate-500 dark:text-slate-400 pt-1">
                 <span>${doc.dueDate ? formatDate(doc.dueDate) : 'No due date'}</span>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -690,6 +693,7 @@
     // Master Render
     function render() {
       renderStats();
+      renderCategoryFilter();
       renderPills();
       const filtered = getFilteredDocs();
       if (currentView === 'list') {
@@ -727,15 +731,15 @@
         el('modalTitle').textContent = 'Edit Document';
         el('docIdInput').value = doc.id;
         el('docNameInput').value = doc.name;
-        el('docCategoryInput').value = doc.category;
-        el('docStatusInput').value = doc.status;
-        el('docOwnerInput').value = doc.owner || '';
+        el('docCategoryInput').value = doc.category || '';
+        el('docStatusInput').value = STATUS_ORDER.includes(doc.status) ? doc.status : 'To Do';
         el('docDueDateInput').value = doc.dueDate || '';
         el('docLinkInput').value = doc.link || '';
         el('docNotesInput').value = doc.notes || '';
       } else {
         el('modalTitle').textContent = 'Add Document';
         el('docIdInput').value = '';
+        el('docStatusInput').value = 'To Do';
       }
       el('docModal').classList.remove('hidden');
       el('docNameInput').focus();
@@ -771,9 +775,8 @@
         const id = el('docIdInput').value;
         const payload = {
           name: el('docNameInput').value.trim(),
-          category: el('docCategoryInput').value,
+          category: el('docCategoryInput').value.trim(),
           status: el('docStatusInput').value,
-          owner: el('docOwnerInput').value.trim(),
           dueDate: el('docDueDateInput').value,
           link: el('docLinkInput').value.trim(),
           notes: el('docNotesInput').value.trim(),
@@ -863,9 +866,9 @@
       });
 
       el('exportCsvBtn').addEventListener('click', () => {
-        const headers = ['Name', 'Category', 'Status', 'Owner', 'Due Date', 'Link', 'Notes'];
+        const headers = ['Name', 'Category', 'Status', 'Due Date', 'Link', 'Notes'];
         const rows = documents.map((d) =>
-          [d.name, d.category, d.status, d.owner, d.dueDate, d.link, d.notes]
+          [d.name, d.category, d.status, d.dueDate, d.link, d.notes]
             .map((val) => `"${String(val ?? '').replace(/"/g, '""')}"`)
             .join(',')
         );
