@@ -171,7 +171,7 @@
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
           </svg>
-          <input id="searchInput" type="text" placeholder="Search by name, owner, category, or notes..."
+          <input id="searchInput" type="text" placeholder="Search by name, category, or notes..."
             class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition" />
         </div>
 
@@ -179,13 +179,6 @@
           <!-- Category Filter -->
           <select id="categoryFilter" aria-label="Filter by category"
             class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
-            <option value="All">All Categories</option>
-            <option value="Admin">Admin</option>
-            <option value="Academic">Academic</option>
-            <option value="Finance">Finance</option>
-            <option value="Music">Music</option>
-            <option value="Personal">Personal</option>
-            <option value="Other">Other</option>
           </select>
 
           <!-- Sort Dropdown -->
@@ -274,22 +267,12 @@
           <label for="docNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
             Document Name <span class="text-rose-500">*</span>
           </label>
-          <input id="docNameInput" type="text" required placeholder="e.g., Recital Consent Form"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="docCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Category</label>
-            <select id="docCategoryInput"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
-              <option value="Admin">Admin</option>
-              <option value="Academic">Academic</option>
-              <option value="Finance">Finance</option>
-              <option value="Music">Music</option>
-              <option value="Personal">Personal</option>
-              <option value="Other">Other</option>
-            </select>
+         <input type="text" id="docCategoryInput" placeholder="Category (optional)" ...>
           </div>
           <div>
             <label for="docStatusInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Status</label>
