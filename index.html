@@ -359,63 +359,7 @@
     const THEME_KEY = 'doctrack_theme_v1';
     const STATUS_ORDER = ['To Do', 'In Progress', 'Pending', 'Done'];
 
-    const SAMPLE_DOCS = [
-      {
-        id: 'doc-1',
-        name: 'Winter Recital Consent Form',
-        category: 'Music',
-        status: 'Pending',
-        owner: 'Parents (Signatures)',
-        dueDate: '2026-12-28',
-        link: 'https://drive.google.com',
-        notes: '3 parent signatures still missing before final headcount.',
-        updatedAt: Date.now() - 3600 * 1000 * 4
-      },
-      {
-        id: 'doc-2',
-        name: 'Q4 Expense Reimbursement Sheet',
-        category: 'Finance',
-        status: 'In Progress',
-        owner: 'Me',
-        dueDate: '2026-12-30',
-        link: 'Google Drive / Finance / 2026',
-        notes: 'Attaching scanned receipts from November and December.',
-        updatedAt: Date.now() - 3600 * 1000 * 2
-      },
-      {
-        id: 'doc-3',
-        name: 'Spring Semester Syllabus Draft',
-        category: 'Academic',
-        status: 'To Do',
-        owner: 'Me',
-        dueDate: '2027-01-05',
-        link: 'Folder: Academic / Syllabi',
-        notes: 'Include updated grading rubric and weekly practice log.',
-        updatedAt: Date.now() - 3600 * 1000 * 10
-      },
-      {
-        id: 'doc-4',
-        name: 'Annual Equipment Inventory Report',
-        category: 'Admin',
-        status: 'Done',
-        owner: 'Department Head',
-        dueDate: '2026-12-20',
-        link: 'https://docs.google.com',
-        notes: 'Submitted and acknowledged via email.',
-        updatedAt: Date.now() - 3600 * 1000 * 24
-      },
-      {
-        id: 'doc-5',
-        name: 'Passport Renewal Application',
-        category: 'Personal',
-        status: 'To Do',
-        owner: 'Me',
-        dueDate: '2027-01-18',
-        link: 'Desktop Tray: 1. To Process',
-        notes: 'Print appointment confirmation and bring original ID.',
-        updatedAt: Date.now() - 3600 * 1000 * 6
-      }
-    ];
+    const SAMPLE_DOCS = [];
 
     const STATUS_BADGE_CLASSES = {
       'To Do': 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
@@ -460,19 +404,19 @@
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
     }
 
-    // Load & Save Documents
+        // Load & Save Documents
     function loadDocuments() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          documents = [...SAMPLE_DOCS];
+          documents = [];
           saveDocuments();
         } else {
           const parsed = JSON.parse(raw);
-          documents = Array.isArray(parsed) ? parsed : [...SAMPLE_DOCS];
+          documents = Array.isArray(parsed) ? parsed : [];
         }
       } catch (err) {
-        documents = [...SAMPLE_DOCS];
+        documents = [];
       }
     }
 
